@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "scheduler",
+  "description": "Registers recurring commands as systemd timers — add, list, logs, kill, one line each",
+  "input": "a subcommand as the first argument: add <name> <schedule> -- <command>, list, logs <name>, or kill <name>. schedules: hourly, daily HH:MM, weekly DDD HH:MM, or a raw systemd calendar",
+  "output": "human sentences on stdout, or json with --json",
+  "kind": "module",
+  "io": { "input": "argv", "output": "stdout" },
+  "tags": ["scheduler", "timer", "cron", "systemd", "recurring", "automation", "linux"],
+  "license": "MIT",
+  "requires": ["python>=3.10", "systemd>=250"],
+  "entry": { "cli": "bash run.sh" },
+  "cost": { "model": "free", "detail": "wraps systemd user timers already on the machine, nothing else runs" },
+  "example": "list"
+}
