@@ -120,17 +120,23 @@ def cmd_kill(name: str) -> dict:
     return {"state": "done", "detail": f'"{name}" removed'}
 
 
+USAGE = """scheduler add <name> <schedule> -- <command>   register a recurring command
+scheduler list                                 what is registered and when it runs next
+scheduler logs <name> [-n 50]                  the last runs of one job
+scheduler kill <name>                          remove a job
+schedules: hourly, daily 07:00, weekly mon 07:00, or a raw systemd calendar like *:0/5"""
+
+
 def main() -> int:
     args = sys.argv[1:]
     use_json = "--json" in args
     clean = [a for a in args if a != "--json"]
 
-    if not clean or clean[0] in ("-h", "--help"):
-        print("scheduler add <name> <schedule> -- <command>   register a recurring command")
-        print("scheduler list                                 what is registered and when it runs next")
-        print("scheduler logs <name> [-n 50]                  the last runs of one job")
-        print("scheduler kill <name>                          remove a job")
-        print("schedules: hourly, daily 07:00, weekly mon 07:00, or a raw systemd calendar like *:0/5")
+    if not clean:
+        print(USAGE, file=sys.stderr)
+        return 1
+    if clean[0] in ("-h", "--help"):
+        print(USAGE)
         return 0
 
     op = clean[0]
